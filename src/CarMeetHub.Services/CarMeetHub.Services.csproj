@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\CarMeetHub.Common\CarMeetHub.Common.csproj" />
+    <ProjectReference Include="..\CarMeetHub.Data\CarMeetHub.Data.csproj" />
+    <ProjectReference Include="..\CarMeetHub.Web.ViewModels\CarMeetHub.Web.ViewModels.csproj" />
+  </ItemGroup>
+
+</Project>
