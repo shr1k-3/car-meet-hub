@@ -1,0 +1,25 @@
+@* Minimal layout for the 500 page: no database calls, so it renders even when the DB is down. *@
+<!DOCTYPE html>
+<html lang="bg" data-bs-theme="dark">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] – @GlobalConstants.SystemName</title>
+    <link rel="icon" type="image/svg+xml" href="~/img/favicon.svg" />
+    <link rel="stylesheet" href="~/lib/bootstrap/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/lib/bootstrap-icons/bootstrap-icons.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body class="d-flex flex-column min-vh-100">
+    <nav class="navbar cm-navbar">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="~/">
+                <i class="bi bi-speedometer2 text-accent"></i> CarMeet<span class="text-accent">Hub</span>
+            </a>
+        </div>
+    </nav>
+    <main role="main" class="container py-4 flex-grow-1">
+        @RenderBody()
+    </main>
+</body>
+</html>
