@@ -1,0 +1,18 @@
+@model int
+@{
+    ViewData["Title"] = $"Грешка {Model}";
+    var message = Model switch
+    {
+        400 => "Заявката е невалидна. Проверете въведените данни и опитайте отново.",
+        401 => "Необходимо е да влезете в профила си.",
+        403 => "Нямате достъп до тази страница.",
+        _ => "Нещо се обърка.",
+    };
+}
+
+<div class="cm-error text-center py-5">
+    <div class="cm-error-code">@Model</div>
+    <i class="bi bi-exclamation-octagon display-4 text-accent"></i>
+    <h1 class="h3 mt-3">@message</h1>
+    <a asp-area="" asp-controller="Home" asp-action="Index" class="btn btn-accent mt-3"><i class="bi bi-house"></i> Към началото</a>
+</div>
