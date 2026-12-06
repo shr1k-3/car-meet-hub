@@ -1,0 +1,45 @@
+@model IPagedResult
+@*
+    Reusable pagination. Keeps every current query-string parameter (search, filters, sorting)
+    and only replaces "page".
+*@
+@{
+    if (Model.TotalPages <= 1)
+    {
+        return;
+    }
+
+    string PageUrl(int page)
+    {
+        var query = Context.Request.Query
+            .Where(q => !string.Equals(q.Key, "page", StringComparison.OrdinalIgnoreCase))
+            .ToDictionary(q => q.Key, q => (string?)q.Value.ToString());
+
+        query["page"] = page.ToString();
+
+        return Context.Request.Path + Microsoft.AspNetCore.Http.QueryString.Create(query);
+    }
+
+    var start = Math.Max(1, Model.CurrentPage - 2);
+    var end = Math.Min(Model.TotalPages, Model.CurrentPage + 2);
+}
+
+<nav aria-label="Страници" class="mt-4">
+    <ul class="pagination justify-content-center flex-wrap">
+        <li class="page-item @(Model.HasPreviousPage ? "" : "disabled")">
+            <a class="page-link" href="@(Model.HasPreviousPage ? PageUrl(Model.CurrentPage - 1) : "#")" aria-label="Предишна">&laquo;</a>
+        </li>
+
+        @for (var i = start; i <= end; i++)
+        {
+            <li class="page-item @(i == Model.CurrentPage ? "active" : "")">
+                <a class="page-link" href="@PageUrl(i)">@i</a>
+            </li>
+        }
+
+        <li class="page-item @(Model.HasNextPage ? "" : "disabled")">
+            <a class="page-link" href="@(Model.HasNextPage ? PageUrl(Model.CurrentPage + 1) : "#")" aria-label="Следваща">&raquo;</a>
+        </li>
+    </ul>
+    <p class="text-center text-secondary small mb-0">Страница @Model.CurrentPage от @Model.TotalPages · общо @Model.TotalCount</p>
+</nav>
