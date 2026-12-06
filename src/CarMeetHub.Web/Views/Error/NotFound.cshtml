@@ -1,0 +1,14 @@
+@{
+    ViewData["Title"] = "404 – Страницата не е намерена";
+}
+
+<div class="cm-error text-center py-5">
+    <div class="cm-error-code">404</div>
+    <i class="bi bi-sign-turn-slight-right display-4 text-accent"></i>
+    <h1 class="h3 mt-3">Сбъркахме завоя...</h1>
+    <p class="text-secondary">Страницата, която търсите, не съществува или е била премахната.</p>
+    <div class="d-flex justify-content-center gap-2 mt-4">
+        <a asp-area="" asp-controller="Home" asp-action="Index" class="btn btn-accent"><i class="bi bi-house"></i> Към началото</a>
+        <a asp-area="" asp-controller="Meets" asp-action="Index" class="btn btn-outline-light">Срещи</a>
+    </div>
+</div>
