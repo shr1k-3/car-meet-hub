@@ -1,0 +1,211 @@
+/* ==========================================================
+   CarMeetHub – custom theme on top of Bootstrap 5 (dark mode)
+   ========================================================== */
+
+:root {
+    --cm-accent: #ff6b1a;
+    --cm-accent-hover: #ff8540;
+    --cm-bg: #0f1115;
+    --cm-surface: #171a21;
+    --cm-surface-2: #1f232c;
+    --cm-border: #2a2f3a;
+}
+
+[data-bs-theme="dark"] {
+    --bs-body-bg: var(--cm-bg);
+    --bs-body-color: #e6e8ec;
+    --bs-link-color-rgb: 255, 133, 64;
+    --bs-link-hover-color-rgb: 255, 160, 110;
+    --bs-border-color: var(--cm-border);
+}
+
+body {
+    font-family: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+/* ---------- Accent helpers ---------- */
+.text-accent { color: var(--cm-accent) !important; }
+.bg-accent { background-color: var(--cm-accent) !important; }
+
+.btn-accent {
+    --bs-btn-color: #fff;
+    --bs-btn-bg: var(--cm-accent);
+    --bs-btn-border-color: var(--cm-accent);
+    --bs-btn-hover-color: #fff;
+    --bs-btn-hover-bg: var(--cm-accent-hover);
+    --bs-btn-hover-border-color: var(--cm-accent-hover);
+    --bs-btn-active-bg: #e85a0c;
+    --bs-btn-active-border-color: #e85a0c;
+    --bs-btn-disabled-bg: var(--cm-accent);
+    --bs-btn-disabled-border-color: var(--cm-accent);
+    font-weight: 600;
+}
+
+.pagination {
+    --bs-pagination-bg: var(--cm-surface);
+    --bs-pagination-border-color: var(--cm-border);
+    --bs-pagination-color: #e6e8ec;
+    --bs-pagination-hover-bg: var(--cm-surface-2);
+    --bs-pagination-active-bg: var(--cm-accent);
+    --bs-pagination-active-border-color: var(--cm-accent);
+    --bs-pagination-disabled-bg: var(--cm-bg);
+}
+
+.nav-pills {
+    --bs-nav-pills-link-active-bg: var(--cm-accent);
+}
+
+/* ---------- Layout ---------- */
+.cm-navbar {
+    background: rgba(15, 17, 21, 0.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--cm-border);
+}
+
+.cm-navbar .nav-link { color: #c9ccd3; }
+.cm-navbar .nav-link:hover { color: #fff; }
+
+.cm-footer {
+    background: var(--cm-surface);
+    border-top: 1px solid var(--cm-border);
+    color: #9aa0ab;
+    font-size: .9rem;
+}
+
+.cm-hero {
+    background:
+        radial-gradient(circle at 80% 20%, rgba(255, 107, 26, .25), transparent 45%),
+        linear-gradient(135deg, #12151b 0%, #1b2029 100%);
+    border-bottom: 1px solid var(--cm-border);
+}
+
+.cm-hero-icon {
+    font-size: 12rem;
+    color: var(--cm-accent);
+    filter: drop-shadow(0 0 40px rgba(255, 107, 26, .35));
+}
+
+/* ---------- Cards ---------- */
+.cm-card {
+    background: var(--cm-surface);
+    border: 1px solid var(--cm-border);
+    border-radius: 1rem;
+}
+
+.cm-feature {
+    background: var(--cm-surface);
+    border: 1px solid var(--cm-border);
+    border-radius: 1rem;
+}
+
+.meet-card, .car-card {
+    transition: transform .15s ease, box-shadow .15s ease;
+    overflow: hidden;
+}
+
+.meet-card:hover, .car-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, .35);
+}
+
+.meet-card-banner,
+.meet-details-banner {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    padding: .75rem;
+    height: 110px;
+    color: #fff;
+}
+
+.meet-card-banner > i { font-size: 2.5rem; opacity: .9; }
+
+.meet-details-banner {
+    height: 180px;
+    justify-content: center;
+    align-items: center;
+}
+
+.meet-details-banner > i { font-size: 5rem; }
+
+.meet-type-carsandcoffee { background: linear-gradient(135deg, #6b4226, #c47a3a); }
+.meet-type-cruise { background: linear-gradient(135deg, #1d4e89, #3aa0c4); }
+.meet-type-trackday { background: linear-gradient(135deg, #7a1010, #e0412a); }
+.meet-type-show { background: linear-gradient(135deg, #4b2a7a, #9b5de5); }
+.meet-type-drift { background: linear-gradient(135deg, #1f1f1f, #5c5c5c); }
+
+.meet-facts li {
+    display: flex;
+    gap: .6rem;
+    margin-bottom: .6rem;
+}
+
+.meet-facts i { color: var(--cm-accent); }
+
+.car-card-img,
+.car-card-placeholder {
+    height: 170px;
+    object-fit: cover;
+}
+
+.car-card-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, var(--cm-surface-2), #2a303c);
+    font-size: 4rem;
+    color: #59606e;
+}
+
+.car-details-img {
+    width: 100%;
+    max-height: 460px;
+    object-fit: cover;
+}
+
+.car-details-placeholder {
+    height: 360px;
+    font-size: 8rem;
+}
+
+/* Keeps line breaks of plain-text descriptions without using Html.Raw */
+.cm-multiline { white-space: pre-line; }
+
+/* ---------- Comments ---------- */
+.comment {
+    background: var(--cm-surface-2);
+    border: 1px solid var(--cm-border);
+    border-radius: .75rem;
+    padding: .75rem 1rem;
+}
+
+.comment-content { white-space: pre-line; word-break: break-word; margin: .25rem 0 0; }
+
+/* ---------- Admin ---------- */
+.stat-tile { text-align: left; }
+
+.table { --bs-table-bg: transparent; }
+
+/* ---------- Error pages ---------- */
+.cm-error-code {
+    font-size: clamp(5rem, 15vw, 9rem);
+    font-weight: 800;
+    line-height: 1;
+    background: linear-gradient(135deg, var(--cm-accent), #ffd2b8);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+/* ---------- Forms ---------- */
+.input-validation-error { border-color: var(--bs-danger) !important; }
+
+.form-control:focus, .form-select:focus {
+    border-color: var(--cm-accent);
+    box-shadow: 0 0 0 .2rem rgba(255, 107, 26, .25);
+}
+
+@media (max-width: 576px) {
+    .cm-hero h1 { font-size: 2rem; }
+}
