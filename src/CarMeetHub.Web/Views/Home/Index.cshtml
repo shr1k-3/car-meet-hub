@@ -1,0 +1,81 @@
+@model IEnumerable<MeetListItemViewModel>
+@{
+    ViewData["Title"] = "Начало";
+}
+
+@section Hero {
+    <section class="cm-hero">
+        <div class="container py-5">
+            <div class="row align-items-center g-4">
+                <div class="col-lg-7">
+                    <h1 class="display-4 fw-bold">Намери следващата си <span class="text-accent">автомобилна среща</span>.</h1>
+                    <p class="lead text-light-emphasis my-4">
+                        Cars &amp; Coffee, круизи, пистови дни и изложения из цяла България.
+                        Покажи колата си, запиши се за среща и се запознай с хора със същата страст.
+                    </p>
+                    <div class="d-flex flex-wrap gap-2">
+                        <a asp-controller="Meets" asp-action="Index" class="btn btn-accent btn-lg"><i class="bi bi-search"></i> Разгледай срещите</a>
+                        @if (User.Identity?.IsAuthenticated == true)
+                        {
+                            <a asp-controller="Meets" asp-action="Create" class="btn btn-outline-light btn-lg"><i class="bi bi-plus-lg"></i> Организирай среща</a>
+                        }
+                        else
+                        {
+                            <a asp-area="Identity" asp-page="/Account/Register" class="btn btn-outline-light btn-lg">Присъедини се</a>
+                        }
+                    </div>
+                </div>
+                <div class="col-lg-5 d-none d-lg-block text-center">
+                    <i class="bi bi-car-front-fill cm-hero-icon"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+}
+
+<section class="mb-5">
+    <div class="d-flex justify-content-between align-items-end mb-3">
+        <h2 class="h3 mb-0">Предстоящи срещи</h2>
+        <a asp-controller="Meets" asp-action="Index" class="link-light">Всички <i class="bi bi-arrow-right"></i></a>
+    </div>
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-secondary">В момента няма предстоящи срещи. Бъдете първият, който организира!</div>
+    }
+    else
+    {
+        <div class="row row-cols-1 row-cols-md-3 g-4">
+            @foreach (var meet in Model)
+            {
+                <div class="col">
+                    <partial name="_MeetCard" model="meet" />
+                </div>
+            }
+        </div>
+    }
+</section>
+
+<section class="row g-4 text-center">
+    <div class="col-md-4">
+        <div class="cm-feature p-4 h-100">
+            <i class="bi bi-calendar2-check display-6 text-accent"></i>
+            <h3 class="h5 mt-3">Записвай се</h3>
+            <p class="text-secondary mb-0">Виж колко места остават и се запиши с един клик.</p>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="cm-feature p-4 h-100">
+            <i class="bi bi-house-gear display-6 text-accent"></i>
+            <h3 class="h5 mt-3">Покажи гаража си</h3>
+            <p class="text-secondary mb-0">Добави автомобилите си с характеристики и снимки.</p>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="cm-feature p-4 h-100">
+            <i class="bi bi-chat-dots display-6 text-accent"></i>
+            <h3 class="h5 mt-3">Обсъждай</h3>
+            <p class="text-secondary mb-0">Коментари в реално време под всяка среща.</p>
+        </div>
+    </div>
+</section>
