@@ -1,0 +1,39 @@
+@model MeetListItemViewModel
+
+<div class="card cm-card h-100 meet-card">
+    <div class="meet-card-banner @Model.Type.GetCssClass()">
+        <i class="bi @Model.Type.GetIcon()"></i>
+        <span class="badge bg-dark bg-opacity-75">@Model.Type.GetDisplayName()</span>
+        @if (Model.IsPast)
+        {
+            <span class="badge bg-secondary position-absolute top-0 end-0 m-2">Минала</span>
+        }
+        else if (Model.IsFull)
+        {
+            <span class="badge bg-danger position-absolute top-0 end-0 m-2">Няма места</span>
+        }
+    </div>
+    <div class="card-body d-flex flex-column">
+        <h5 class="card-title">@Model.Title</h5>
+        <ul class="list-unstyled small text-secondary mb-3">
+            <li><i class="bi bi-calendar3"></i> @Model.StartsOn.ToString(GlobalConstants.DateTimeFormat)</li>
+            <li><i class="bi bi-geo-alt"></i> @Model.CityName</li>
+            <li><i class="bi bi-person"></i> @Model.OrganizerName</li>
+        </ul>
+        <div class="mt-auto">
+            <div class="d-flex justify-content-between small mb-1">
+                <span>Записани</span>
+                <span>@Model.AttendeesCount / @Model.MaxAttendees</span>
+            </div>
+            @{
+                var percent = Model.MaxAttendees == 0 ? 0 : Math.Min(100, Model.AttendeesCount * 100 / Model.MaxAttendees);
+            }
+            <div class="progress mb-3" role="progressbar" aria-valuenow="@percent" aria-valuemin="0" aria-valuemax="100" style="height: 6px">
+                <div class="progress-bar bg-accent" style="width: @percent%"></div>
+            </div>
+            <a asp-area="" asp-controller="Meets" asp-action="Details" asp-route-id="@Model.Id" class="btn btn-outline-light btn-sm w-100">
+                Детайли <i class="bi bi-arrow-right"></i>
+            </a>
+        </div>
+    </div>
+</div>
