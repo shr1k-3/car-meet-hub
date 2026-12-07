@@ -1,0 +1,27 @@
+@model IEnumerable<CarListItemViewModel>
+@{
+    ViewData["Title"] = "Моят гараж";
+}
+
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+    <h1 class="mb-0"><i class="bi bi-house-gear text-accent"></i> @ViewData["Title"]</h1>
+    <a asp-action="Create" class="btn btn-accent"><i class="bi bi-plus-lg"></i> Добави автомобил</a>
+</div>
+
+@if (!Model.Any())
+{
+    <div class="card cm-card p-5 text-center">
+        <i class="bi bi-car-front display-3 text-secondary"></i>
+        <p class="lead mt-3">Гаражът ви е празен.</p>
+        <div><a asp-action="Create" class="btn btn-accent">Добавете първия си автомобил</a></div>
+    </div>
+}
+else
+{
+    <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-4">
+        @foreach (var car in Model)
+        {
+            <div class="col"><partial name="_CarCard" model="car" /></div>
+        }
+    </div>
+}
