@@ -1,0 +1,22 @@
+@model CarFormModel
+@{
+    ViewData["Title"] = "Редакция на автомобил";
+    var carId = (int)ViewData["CarId"]!;
+}
+
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <h1 class="mb-4"><i class="bi bi-pencil-square text-accent"></i> @ViewData["Title"]</h1>
+        <form asp-action="Edit" asp-route-id="@carId" method="post" class="card cm-card p-4">
+            <partial name="_CarForm" model="Model" />
+            <div class="d-flex gap-2 mt-4">
+                <button type="submit" class="btn btn-accent"><i class="bi bi-save"></i> Запази</button>
+                <a asp-action="Details" asp-route-id="@carId" class="btn btn-outline-secondary">Отказ</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
