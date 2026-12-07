@@ -1,0 +1,19 @@
+@model CarDetailsViewModel
+@{
+    ViewData["Title"] = "Изтриване на автомобил";
+}
+
+<div class="row justify-content-center">
+    <div class="col-lg-6">
+        <div class="card cm-card border-danger p-4">
+            <h1 class="h3 text-danger"><i class="bi bi-trash"></i> @ViewData["Title"]</h1>
+            <p>Сигурни ли сте, че искате да премахнете <strong>@Model.FullName (@Model.Year)</strong> от гаража?</p>
+            <p class="text-secondary small">Действието е необратимо.</p>
+
+            <form asp-action="Delete" asp-route-id="@Model.Id" method="post" class="d-flex gap-2">
+                <button type="submit" class="btn btn-danger">Да, изтрий</button>
+                <a asp-action="Details" asp-route-id="@Model.Id" class="btn btn-outline-secondary">Отказ</a>
+            </form>
+        </div>
+    </div>
+</div>
