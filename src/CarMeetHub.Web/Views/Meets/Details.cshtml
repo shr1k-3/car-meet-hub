@@ -1,0 +1,108 @@
+@model MeetDetailsViewModel
+@{
+    ViewData["Title"] = Model.Title;
+    var isAuthenticated = User.Identity?.IsAuthenticated == true;
+    var canManage = Model.IsCurrentUserOrganizer || User.IsAdmin();
+}
+
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a asp-action="Index">Срещи</a></li>
+        <li class="breadcrumb-item active" aria-current="page">@Model.Title</li>
+    </ol>
+</nav>
+
+<div class="row g-4">
+    <div class="col-lg-8">
+        <div class="card cm-card overflow-hidden">
+            <div class="meet-details-banner @Model.Type.GetCssClass()">
+                <i class="bi @Model.Type.GetIcon()"></i>
+            </div>
+            <div class="card-body p-4">
+                <span class="badge bg-accent mb-2">@Model.Type.GetDisplayName()</span>
+                @if (Model.IsPast)
+                {
+                    <span class="badge bg-secondary mb-2">Минала</span>
+                }
+                <h1 class="h2">@Model.Title</h1>
+
+                @* Description is plain text: Razor HTML-encodes it and CSS keeps the line breaks. No Html.Raw => no XSS. *@
+                <p class="cm-multiline mt-3">@Model.Description</p>
+
+                @if (canManage)
+                {
+                    <div class="d-flex gap-2 mt-4">
+                        <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-outline-light btn-sm"><i class="bi bi-pencil"></i> Редактирай</a>
+                        <a asp-action="Delete" asp-route-id="@Model.Id" class="btn btn-outline-danger btn-sm"><i class="bi bi-trash"></i> Изтрий</a>
+                    </div>
+                }
+            </div>
+        </div>
+
+        <partial name="_CommentsSection" model="Model" />
+    </div>
+
+    <div class="col-lg-4">
+        <div class="card cm-card p-4 mb-4">
+            <ul class="list-unstyled mb-4 meet-facts">
+                <li><i class="bi bi-calendar3"></i> <span>@Model.StartsOn.ToString(GlobalConstants.DateTimeFormat)</span></li>
+                <li><i class="bi bi-geo-alt"></i> <span>@Model.CityName, @Model.Address</span></li>
+                <li><i class="bi bi-person-badge"></i> <span>Организатор: <strong>@Model.OrganizerName</strong></span></li>
+                <li><i class="bi bi-people"></i> <span>@Model.AttendeesCount от @Model.MaxAttendees места</span></li>
+            </ul>
+
+            @if (!isAuthenticated)
+            {
+                <a asp-area="Identity" asp-page="/Account/Login" asp-route-returnUrl="@Context.Request.Path" class="btn btn-accent w-100">
+                    Влезте, за да се запишете
+                </a>
+            }
+            else if (Model.IsCurrentUserOrganizer)
+            {
+                <div class="alert alert-info small mb-0"><i class="bi bi-star"></i> Вие сте организатор на тази среща.</div>
+            }
+            else if (Model.IsCurrentUserAttending)
+            {
+                <form asp-action="Leave" asp-route-id="@Model.Id" method="post">
+                    <div class="alert alert-success small"><i class="bi bi-check2-circle"></i> Записани сте за срещата.</div>
+                    <button type="submit" class="btn btn-outline-danger w-100" disabled="@Model.IsPast">Отпиши се</button>
+                </form>
+            }
+            else if (Model.IsPast)
+            {
+                <div class="alert alert-secondary small mb-0">Срещата вече е минала.</div>
+            }
+            else if (Model.IsFull)
+            {
+                <div class="alert alert-warning small mb-0">Няма свободни места.</div>
+            }
+            else
+            {
+                <form asp-action="Join" asp-route-id="@Model.Id" method="post">
+                    <button type="submit" class="btn btn-accent w-100"><i class="bi bi-calendar-plus"></i> Запиши ме</button>
+                </form>
+            }
+        </div>
+
+        <div class="card cm-card p-4">
+            <h2 class="h6 text-uppercase text-secondary">Участници</h2>
+            @if (!Model.AttendeeNames.Any())
+            {
+                <p class="small text-secondary mb-0">Все още няма записани.</p>
+            }
+            else
+            {
+                <div class="d-flex flex-wrap gap-1">
+                    @foreach (var name in Model.AttendeeNames)
+                    {
+                        <span class="badge rounded-pill text-bg-dark border"><i class="bi bi-person"></i> @name</span>
+                    }
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/comments.js" asp-append-version="true"></script>
+}
