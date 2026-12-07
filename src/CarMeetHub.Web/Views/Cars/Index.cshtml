@@ -1,0 +1,48 @@
+@model CarIndexViewModel
+@{
+    ViewData["Title"] = "Автомобили";
+    var filter = Model.Filter;
+}
+
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+    <h1 class="mb-0"><i class="bi bi-car-front text-accent"></i> Автомобилите на общността</h1>
+    @if (User.Identity?.IsAuthenticated == true)
+    {
+        <a asp-action="Create" class="btn btn-accent"><i class="bi bi-plus-lg"></i> Добави автомобил</a>
+    }
+</div>
+
+<form method="get" asp-action="Index" class="card cm-card p-3 mb-4">
+    <div class="row g-2 align-items-end">
+        <div class="col-md-6">
+            <label for="SearchTerm" class="form-label small">Търсене</label>
+            <input id="SearchTerm" name="SearchTerm" value="@filter.SearchTerm" class="form-control" placeholder="Модел, марка или цвят..." maxlength="100" />
+        </div>
+        <div class="col-md-4">
+            <label for="BrandId" class="form-label small">Марка</label>
+            @Html.DropDownList("BrandId", new SelectList(Model.Brands, "Id", "Name", filter.BrandId), "Всички", new { @class = "form-select", id = "BrandId" })
+        </div>
+        <div class="col-md-2">
+            <button type="submit" class="btn btn-accent w-100"><i class="bi bi-search"></i> Търси</button>
+        </div>
+    </div>
+</form>
+
+@if (!Model.Result.Items.Any())
+{
+    <div class="alert alert-secondary">
+        Няма намерени автомобили.
+        <a asp-action="Index" class="alert-link">Изчисти филтрите</a>
+    </div>
+}
+else
+{
+    <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-4">
+        @foreach (var car in Model.Result.Items)
+        {
+            <div class="col"><partial name="_CarCard" model="car" /></div>
+        }
+    </div>
+
+    <partial name="_Pagination" model="Model.Result" />
+}
