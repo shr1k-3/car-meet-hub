@@ -1,0 +1,43 @@
+@model CarFormModel
+
+<div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+
+<div class="row g-3">
+    <div class="col-md-6">
+        <label asp-for="BrandId" class="form-label"></label>
+        <select asp-for="BrandId" asp-items="new SelectList(Model.Brands, nameof(OptionViewModel.Id), nameof(OptionViewModel.Name))" class="form-select">
+            <option value="">-- изберете --</option>
+        </select>
+        <span asp-validation-for="BrandId" class="text-danger small"></span>
+    </div>
+    <div class="col-md-6">
+        <label asp-for="Model" class="form-label"></label>
+        <input asp-for="Model" class="form-control" placeholder="напр. SLK 230 (R170)" />
+        <span asp-validation-for="Model" class="text-danger small"></span>
+    </div>
+    <div class="col-md-4">
+        <label asp-for="Year" class="form-label"></label>
+        <input asp-for="Year" class="form-control" />
+        <span asp-validation-for="Year" class="text-danger small"></span>
+    </div>
+    <div class="col-md-4">
+        <label asp-for="Horsepower" class="form-label"></label>
+        <input asp-for="Horsepower" class="form-control" />
+        <span asp-validation-for="Horsepower" class="text-danger small"></span>
+    </div>
+    <div class="col-md-4">
+        <label asp-for="Color" class="form-label"></label>
+        <input asp-for="Color" class="form-control" />
+        <span asp-validation-for="Color" class="text-danger small"></span>
+    </div>
+    <div class="col-12">
+        <label asp-for="ImageUrl" class="form-label"></label>
+        <input asp-for="ImageUrl" class="form-control" placeholder="https://..." />
+        <span asp-validation-for="ImageUrl" class="text-danger small"></span>
+    </div>
+    <div class="col-12">
+        <label asp-for="Description" class="form-label"></label>
+        <textarea asp-for="Description" class="form-control" rows="5"></textarea>
+        <span asp-validation-for="Description" class="text-danger small"></span>
+    </div>
+</div>
