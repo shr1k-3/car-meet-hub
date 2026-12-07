@@ -1,0 +1,61 @@
+@model CarDetailsViewModel
+@{
+    ViewData["Title"] = Model.FullName;
+    var canManage = User.GetId() == Model.OwnerId || User.IsAdmin();
+}
+
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a asp-action="Index">Автомобили</a></li>
+        <li class="breadcrumb-item active" aria-current="page">@Model.FullName</li>
+    </ol>
+</nav>
+
+<div class="row g-4">
+    <div class="col-lg-7">
+        <div class="card cm-card overflow-hidden">
+            @if (!string.IsNullOrEmpty(Model.ImageUrl))
+            {
+                <img src="@Model.ImageUrl" class="car-details-img" alt="@Model.FullName" referrerpolicy="no-referrer"
+                     onerror="this.classList.add('d-none'); this.nextElementSibling.classList.remove('d-none');" />
+                <div class="car-card-placeholder car-details-placeholder d-none"><i class="bi bi-car-front-fill"></i></div>
+            }
+            else
+            {
+                <div class="car-card-placeholder car-details-placeholder"><i class="bi bi-car-front-fill"></i></div>
+            }
+        </div>
+    </div>
+    <div class="col-lg-5">
+        <div class="card cm-card p-4 h-100">
+            <span class="text-accent fw-semibold text-uppercase">@Model.BrandName <small class="text-secondary">(@Model.BrandCountry)</small></span>
+            <h1 class="h2">@Model.Model</h1>
+
+            <dl class="row mt-3 mb-4">
+                <dt class="col-5 text-secondary">Година</dt>
+                <dd class="col-7">@Model.Year</dd>
+                <dt class="col-5 text-secondary">Мощност</dt>
+                <dd class="col-7">@Model.Horsepower к.с.</dd>
+                <dt class="col-5 text-secondary">Цвят</dt>
+                <dd class="col-7">@Model.Color</dd>
+                <dt class="col-5 text-secondary">Собственик</dt>
+                <dd class="col-7">@Model.OwnerName</dd>
+                <dt class="col-5 text-secondary">Добавен</dt>
+                <dd class="col-7">@Model.CreatedOn.ToLocalTime().ToString("dd.MM.yyyy")</dd>
+            </dl>
+
+            @if (!string.IsNullOrWhiteSpace(Model.Description))
+            {
+                <p class="cm-multiline">@Model.Description</p>
+            }
+
+            @if (canManage)
+            {
+                <div class="d-flex gap-2 mt-auto">
+                    <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-outline-light btn-sm"><i class="bi bi-pencil"></i> Редактирай</a>
+                    <a asp-action="Delete" asp-route-id="@Model.Id" class="btn btn-outline-danger btn-sm"><i class="bi bi-trash"></i> Изтрий</a>
+                </div>
+            }
+        </div>
+    </div>
+</div>
