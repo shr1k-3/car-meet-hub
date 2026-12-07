@@ -1,0 +1,55 @@
+@model MyMeetsViewModel
+@{
+    ViewData["Title"] = "Моите срещи";
+}
+
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+    <h1 class="mb-0"><i class="bi bi-flag text-accent"></i> @ViewData["Title"]</h1>
+    <a asp-action="Create" class="btn btn-accent"><i class="bi bi-plus-lg"></i> Нова среща</a>
+</div>
+
+<ul class="nav nav-tabs mb-4" role="tablist">
+    <li class="nav-item" role="presentation">
+        <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#organized" type="button" role="tab">
+            Организирам <span class="badge text-bg-secondary">@Model.Organized.Count()</span>
+        </button>
+    </li>
+    <li class="nav-item" role="presentation">
+        <button class="nav-link" data-bs-toggle="tab" data-bs-target="#attending" type="button" role="tab">
+            Участвам <span class="badge text-bg-secondary">@Model.Attending.Count()</span>
+        </button>
+    </li>
+</ul>
+
+<div class="tab-content">
+    <div class="tab-pane fade show active" id="organized" role="tabpanel">
+        @if (!Model.Organized.Any())
+        {
+            <div class="alert alert-secondary">Все още не сте организирали среща.</div>
+        }
+        else
+        {
+            <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+                @foreach (var meet in Model.Organized)
+                {
+                    <div class="col"><partial name="_MeetCard" model="meet" /></div>
+                }
+            </div>
+        }
+    </div>
+    <div class="tab-pane fade" id="attending" role="tabpanel">
+        @if (!Model.Attending.Any())
+        {
+            <div class="alert alert-secondary">Не сте записани за срещи. <a asp-action="Index" class="alert-link">Разгледайте срещите</a>.</div>
+        }
+        else
+        {
+            <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+                @foreach (var meet in Model.Attending)
+                {
+                    <div class="col"><partial name="_MeetCard" model="meet" /></div>
+                }
+            </div>
+        }
+    </div>
+</div>
