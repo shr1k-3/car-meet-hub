@@ -1,0 +1,51 @@
+@model MeetFormModel
+
+<div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+
+<div class="row g-3">
+    <div class="col-12">
+        <label asp-for="Title" class="form-label"></label>
+        <input asp-for="Title" class="form-control" placeholder="напр. Неделно кафе с коли" />
+        <span asp-validation-for="Title" class="text-danger small"></span>
+    </div>
+
+    <div class="col-md-6">
+        <label asp-for="Type" class="form-label"></label>
+        <select asp-for="Type" asp-items="Html.GetEnumSelectList<MeetType>()" class="form-select">
+            <option value="">-- изберете --</option>
+        </select>
+        <span asp-validation-for="Type" class="text-danger small"></span>
+    </div>
+
+    <div class="col-md-6">
+        <label asp-for="StartsOn" class="form-label"></label>
+        <input asp-for="StartsOn" type="datetime-local" class="form-control" />
+        <span asp-validation-for="StartsOn" class="text-danger small"></span>
+    </div>
+
+    <div class="col-md-6">
+        <label asp-for="CityId" class="form-label"></label>
+        <select asp-for="CityId" asp-items="new SelectList(Model.Cities, nameof(OptionViewModel.Id), nameof(OptionViewModel.Name))" class="form-select">
+            <option value="">-- изберете --</option>
+        </select>
+        <span asp-validation-for="CityId" class="text-danger small"></span>
+    </div>
+
+    <div class="col-md-6">
+        <label asp-for="MaxAttendees" class="form-label"></label>
+        <input asp-for="MaxAttendees" class="form-control" />
+        <span asp-validation-for="MaxAttendees" class="text-danger small"></span>
+    </div>
+
+    <div class="col-12">
+        <label asp-for="Address" class="form-label"></label>
+        <input asp-for="Address" class="form-control" />
+        <span asp-validation-for="Address" class="text-danger small"></span>
+    </div>
+
+    <div class="col-12">
+        <label asp-for="Description" class="form-label"></label>
+        <textarea asp-for="Description" class="form-control" rows="6"></textarea>
+        <span asp-validation-for="Description" class="text-danger small"></span>
+    </div>
+</div>
