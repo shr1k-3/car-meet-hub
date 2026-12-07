@@ -1,0 +1,62 @@
+@model MeetIndexViewModel
+@{
+    ViewData["Title"] = "Срещи";
+    var filter = Model.Filter;
+}
+
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+    <h1 class="mb-0"><i class="bi bi-calendar-event text-accent"></i> Автомобилни срещи</h1>
+    @if (User.Identity?.IsAuthenticated == true)
+    {
+        <a asp-action="Create" class="btn btn-accent"><i class="bi bi-plus-lg"></i> Нова среща</a>
+    }
+</div>
+
+<form method="get" asp-action="Index" class="card cm-card p-3 mb-4">
+    <div class="row g-2 align-items-end">
+        <div class="col-md-4">
+            <label for="SearchTerm" class="form-label small">Търсене</label>
+            <input id="SearchTerm" name="SearchTerm" value="@filter.SearchTerm" class="form-control" placeholder="Заглавие, описание или адрес..." maxlength="100" />
+        </div>
+        <div class="col-6 col-md-2">
+            <label for="CityId" class="form-label small">Град</label>
+            @Html.DropDownList("CityId", new SelectList(Model.Cities, "Id", "Name", filter.CityId), "Всички", new { @class = "form-select", id = "CityId" })
+        </div>
+        <div class="col-6 col-md-2">
+            <label for="Type" class="form-label small">Тип</label>
+            @Html.DropDownList("Type", Html.GetEnumSelectList<MeetType>(), "Всички", new { @class = "form-select", id = "Type" })
+        </div>
+        <div class="col-6 col-md-2">
+            <label for="Sorting" class="form-label small">Подредба</label>
+            @Html.DropDownList("Sorting", Html.GetEnumSelectList<MeetSorting>(), new { @class = "form-select", id = "Sorting" })
+        </div>
+        <div class="col-6 col-md-2">
+            <div class="form-check mb-2">
+                <input class="form-check-input" type="checkbox" id="IncludePast" name="IncludePast" value="true" checked="@filter.IncludePast" />
+                <label class="form-check-label small" for="IncludePast">И минали</label>
+            </div>
+            <button type="submit" class="btn btn-accent w-100"><i class="bi bi-funnel"></i> Филтрирай</button>
+        </div>
+    </div>
+</form>
+
+@if (!Model.Result.Items.Any())
+{
+    <div class="alert alert-secondary">
+        Няма срещи, отговарящи на критериите.
+        <a asp-action="Index" class="alert-link">Изчисти филтрите</a>
+    </div>
+}
+else
+{
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+        @foreach (var meet in Model.Result.Items)
+        {
+            <div class="col">
+                <partial name="_MeetCard" model="meet" />
+            </div>
+        }
+    </div>
+
+    <partial name="_Pagination" model="Model.Result" />
+}
