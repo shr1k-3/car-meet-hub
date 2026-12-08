@@ -1,0 +1,29 @@
+@* Nested layout: wraps every admin page with a side menu and renders inside the main _Layout. *@
+@{
+    Layout = "/Views/Shared/_Layout.cshtml";
+    var controller = ViewContext.RouteData.Values["controller"]?.ToString();
+
+    string Active(string name) => string.Equals(controller, name, StringComparison.OrdinalIgnoreCase) ? "active" : string.Empty;
+}
+
+<div class="row g-4">
+    <aside class="col-lg-3">
+        <div class="card cm-card p-3 admin-menu">
+            <h2 class="h6 text-uppercase text-warning mb-3"><i class="bi bi-shield-lock"></i> Администрация</h2>
+            <nav class="nav nav-pills flex-column gap-1">
+                <a class="nav-link @Active("Dashboard")" asp-area="Admin" asp-controller="Dashboard" asp-action="Index"><i class="bi bi-speedometer"></i> Табло</a>
+                <a class="nav-link @Active("Meets")" asp-area="Admin" asp-controller="Meets" asp-action="Index"><i class="bi bi-calendar-event"></i> Срещи</a>
+                <a class="nav-link @Active("Brands")" asp-area="Admin" asp-controller="Brands" asp-action="Index"><i class="bi bi-tags"></i> Марки</a>
+                <a class="nav-link @Active("Cities")" asp-area="Admin" asp-controller="Cities" asp-action="Index"><i class="bi bi-geo"></i> Градове</a>
+                <a class="nav-link @Active("Users")" asp-area="Admin" asp-controller="Users" asp-action="Index"><i class="bi bi-people"></i> Потребители</a>
+            </nav>
+        </div>
+    </aside>
+    <section class="col-lg-9">
+        @RenderBody()
+    </section>
+</div>
+
+@section Scripts {
+    @await RenderSectionAsync("Scripts", required: false)
+}
