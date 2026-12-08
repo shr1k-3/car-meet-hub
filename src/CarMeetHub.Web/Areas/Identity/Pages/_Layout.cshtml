@@ -1,0 +1,10 @@
+@* Makes every Identity UI page (including the built-in "Manage account" pages) use the site layout. *@
+@{
+    Layout = "/Views/Shared/_Layout.cshtml";
+}
+
+@RenderBody()
+
+@section Scripts {
+    @await RenderSectionAsync("Scripts", required: false)
+}
