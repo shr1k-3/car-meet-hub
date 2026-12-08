@@ -1,0 +1,75 @@
+@model IEnumerable<UserViewModel>
+@{
+    ViewData["Title"] = "Потребители";
+    var currentUserId = User.GetId();
+}
+
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+    <h1 class="h3 mb-0">@ViewData["Title"]</h1>
+    <form method="get" asp-action="Index" class="d-flex gap-2">
+        <input type="search" name="search" value="@ViewData["Search"]" class="form-control form-control-sm" placeholder="Имейл или псевдоним" maxlength="100" />
+        <button type="submit" class="btn btn-accent btn-sm"><i class="bi bi-search"></i></button>
+    </form>
+</div>
+
+<div class="card cm-card">
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+            <thead>
+                <tr>
+                    <th>Потребител</th>
+                    <th class="text-center">Коли</th>
+                    <th class="text-center">Срещи</th>
+                    <th>Роля</th>
+                    <th class="text-end">Действия</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var user in Model)
+                {
+                    <tr>
+                        <td>
+                            <div class="fw-semibold">@(user.Nickname ?? "—")</div>
+                            <div class="small text-secondary">@user.Email</div>
+                        </td>
+                        <td class="text-center">@user.CarsCount</td>
+                        <td class="text-center">@user.OrganizedMeetsCount</td>
+                        <td>
+                            @if (user.IsAdmin)
+                            {
+                                <span class="badge text-bg-warning">@GlobalConstants.AdministratorRoleName</span>
+                            }
+                            else
+                            {
+                                <span class="badge text-bg-secondary">@GlobalConstants.UserRoleName</span>
+                            }
+                        </td>
+                        <td class="text-end text-nowrap">
+                            @if (user.IsAdmin)
+                            {
+                                if (user.Id != currentUserId)
+                                {
+                                    <form asp-action="RemoveAdmin" asp-route-id="@user.Id" method="post" class="d-inline"
+                                          data-confirm="Да се премахнат ли администраторските права на @user.Email?">
+                                        <button type="submit" class="btn btn-outline-danger btn-sm">Премахни админ</button>
+                                    </form>
+                                }
+                                else
+                                {
+                                    <span class="small text-secondary">(вие)</span>
+                                }
+                            }
+                            else
+                            {
+                                <form asp-action="MakeAdmin" asp-route-id="@user.Id" method="post" class="d-inline"
+                                      data-confirm="Да се дадат ли администраторски права на @user.Email?">
+                                    <button type="submit" class="btn btn-outline-warning btn-sm">Направи админ</button>
+                                </form>
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
