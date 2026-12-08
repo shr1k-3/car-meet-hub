@@ -1,0 +1,54 @@
+@model DashboardViewModel
+@{
+    ViewData["Title"] = "Админ табло";
+
+    var tiles = new[]
+    {
+        (Label: "Потребители", Value: Model.UsersCount, Icon: "bi-people"),
+        (Label: "Автомобили", Value: Model.CarsCount, Icon: "bi-car-front"),
+        (Label: "Предстоящи срещи", Value: Model.UpcomingMeetsCount, Icon: "bi-calendar-check"),
+        (Label: "Минали срещи", Value: Model.PastMeetsCount, Icon: "bi-calendar-x"),
+        (Label: "Изтрити срещи", Value: Model.DeletedMeetsCount, Icon: "bi-trash"),
+        (Label: "Коментари", Value: Model.CommentsCount, Icon: "bi-chat-dots"),
+        (Label: "Марки", Value: Model.BrandsCount, Icon: "bi-tags"),
+        (Label: "Градове", Value: Model.CitiesCount, Icon: "bi-geo"),
+    };
+
+    var maxPerCity = Model.MeetsPerCity.Any() ? Model.MeetsPerCity.Max(x => x.Value) : 1;
+}
+
+<h1 class="h3 mb-4">@ViewData["Title"]</h1>
+
+<div class="row row-cols-2 row-cols-md-4 g-3 mb-4">
+    @foreach (var tile in tiles)
+    {
+        <div class="col">
+            <div class="card cm-card p-3 h-100 stat-tile">
+                <i class="bi @tile.Icon text-accent fs-3"></i>
+                <div class="fs-2 fw-bold">@tile.Value</div>
+                <div class="small text-secondary">@tile.Label</div>
+            </div>
+        </div>
+    }
+</div>
+
+<div class="card cm-card p-4">
+    <h2 class="h5 mb-3">Най-активни градове</h2>
+    @if (!Model.MeetsPerCity.Any())
+    {
+        <p class="text-secondary mb-0">Няма данни.</p>
+    }
+    else
+    {
+        foreach (var city in Model.MeetsPerCity)
+        {
+            var width = city.Value * 100 / maxPerCity;
+            <div class="mb-2">
+                <div class="d-flex justify-content-between small"><span>@city.Key</span><span>@city.Value</span></div>
+                <div class="progress" style="height: 8px">
+                    <div class="progress-bar bg-accent" style="width: @width%"></div>
+                </div>
+            </div>
+        }
+    }
+</div>
